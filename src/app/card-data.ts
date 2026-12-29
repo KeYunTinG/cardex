@@ -228,7 +228,7 @@ const CTBC_SCAN = '須以 Pi 拍錢包或 Hami Pay 掃碼交易';
 // ---------- 台新 Richart 卡 ----------
 const RICHART_CAP = '每期加碼消費以永久信用額度 ＋ NT$30 萬為限';
 const RICHART_NOTE = '需切換至本方案；限實體卡或指定 Pay（LINE Pay／全盈+Pay 不適用）';
-const CHILL_NOTE = '上市期 2026/7/8–12/31；可用實體卡、台新 Pay、Apple／Google／Samsung Pay、LINE Pay';
+const CHILL_NOTE = '上市期 2026/7/8–12/31；限獨立店或官網（經百貨、外送、momo 等平台不加碼）；可用實體卡、台新 Pay、Apple／Google／Samsung Pay、LINE Pay';
 
 export const OFFERS: Offer[] = [
   // ===== 星展 精選通路 =====
@@ -508,6 +508,8 @@ export const OFFERS: Offer[] = [
     'CAFE!N',
     ['%Arabica', ['Arabica']],
     'COMPOSE COFFEE',
+    ['八曜和茶', ['八曜']],
+    '茶之魔手',
   ]),
   ...group('richart', 'Chill 刷·約會犒賞', '5%', RICHART_CAP, CHILL_NOTE, [
     ['饗饗 INPARADISE', ['饗饗', 'INPARADISE']],
@@ -572,7 +574,7 @@ export const OFFERS: Offer[] = [
     'lululemon',
   ]),
   // ===== 台新 Richart 卡：Pay 著刷 =====
-  ...group('richart', 'Pay 著刷·台新 Pay', '3.8%', RICHART_CAP, '須以台新 Pay／台新 Pay+ 綁定支付', [
+  ...group('richart', 'Pay 著刷·台新 Pay', '3.8%', RICHART_CAP, '須以台新 Pay／台新 Pay+ 綁定支付；超商單筆上限 3,000；全聯／大全聯不回饋', [
     ['全家', ['全家便利商店', '超商']],
     ['7-11', ['7-ELEVEN', '小七', '超商']],
     '新光三越',
@@ -595,12 +597,12 @@ export const OFFERS: Offer[] = [
     'GS25',
     ['DAISO', ['大創']],
   ]),
-  ...group('richart', 'Pay 著刷·LINE Pay／全盈+Pay', '2.3%', RICHART_CAP, '以 LINE Pay 或全盈+Pay 綁定支付', [
+  ...group('richart', 'Pay 著刷·LINE Pay／全盈+Pay', '2.3%', RICHART_CAP, '以 LINE Pay 或全盈+Pay 綁定支付；限臺灣新臺幣交易', [
     'LINE Pay',
     ['全盈+Pay', ['全盈']],
   ]),
   // ===== 台新 Richart 卡：天天刷（3.3%）=====
-  ...group('richart', '天天刷·日常採買', '3.3%', RICHART_CAP, '兩大超商（全家、7-11）限以台新 Pay 支付', [
+  ...group('richart', '天天刷·日常採買', '3.3%', RICHART_CAP, '兩大超商（全家、7-11）限以台新 Pay 支付；代收代售、禮物卡、儲值、菸品不回饋', [
     ['全家', ['全家便利商店', '超商']],
     ['7-11', ['7-ELEVEN', '小七', '超商']],
     '萬家福',
@@ -610,7 +612,7 @@ export const OFFERS: Offer[] = [
     'LOPIA',
     '智生活',
   ]),
-  ...group('richart', '天天刷·通勤交通', '3.3%', RICHART_CAP, RICHART_NOTE, [
+  ...group('richart', '天天刷·通勤交通', '3.3%', RICHART_CAP, RICHART_NOTE + '；臺鐵／高鐵限官方購票管道（儲值卡、TR-PASS 不算）；Uber、Bolt 限臺灣新臺幣交易', [
     ['臺鐵', ['台鐵', '火車']],
     '高鐵',
     ['台灣大車隊', ['大車隊', '55688']],
@@ -639,7 +641,7 @@ export const OFFERS: Offer[] = [
     '健康人生藥局',
   ]),
   // ===== 台新 Richart 卡：大筆刷（3.3%）=====
-  ...group('richart', '大筆刷·指定百貨', '3.3%', RICHART_CAP, RICHART_NOTE, [
+  ...group('richart', '大筆刷·指定百貨', '3.3%', RICHART_CAP, RICHART_NOTE + '；店中店、百貨支付（skm pay 除外）不算；新光三越台北車站、誠品書店除外', [
     ['新光三越（含 skm pay）', ['新光三越', 'skm pay']],
     '遠東百貨',
     ['遠東 SOGO', ['SOGO']],
@@ -679,7 +681,7 @@ export const OFFERS: Offer[] = [
     'lululemon',
   ]),
   // ===== 台新 Richart 卡：好饗刷（3.3%）=====
-  ...group('richart', '好饗刷·全臺餐飲', '3.3%', RICHART_CAP, '不含餐券', [
+  ...group('richart', '好饗刷·全臺餐飲', '3.3%', RICHART_CAP, '不含餐券；限 MCC 5811–5814 餐廳；連鎖飲料／速食（小額支付）及經飯店、百貨、外送平台不加碼', [
     '全臺餐飲',
     ['王品瘋 Pay', ['王品']],
   ]),
@@ -776,7 +778,7 @@ export const OFFERS: Offer[] = [
     '日本航空',
     '越捷',
   ]),
-  ...group('richart', '玩旅刷·海外交通／網路', '3.3%', RICHART_CAP, RICHART_NOTE, [
+  ...group('richart', '玩旅刷·海外交通／網路', '3.3%', RICHART_CAP, RICHART_NOTE + '；Uber 限海外或外幣交易；AIRSIM 限 Mastercard／VISA', [
     'Uber',
     'Grab',
     ['SUICA', ['西瓜卡']],
