@@ -9,8 +9,7 @@ import {
   Country,
   DBS_COUNTRIES,
   DBS_COUNTRY_NOTE,
-  DBS_RATE_EU,
-  DBS_RATE_NON_EU,
+  dbsCountryRate,
   Offer,
   OFFERS,
 } from './card-data';
@@ -192,7 +191,7 @@ export class App {
     if (!q) return [];
     return DBS_COUNTRIES.filter(
       (c) => c.code.toLowerCase().includes(q) || c.name.includes(q) || c.region.includes(q),
-    ).map((c) => ({ ...c, rate: c.region === '歐洲' ? DBS_RATE_EU : DBS_RATE_NON_EU }));
+    ).map((c) => ({ ...c, rate: dbsCountryRate(c) }));
   });
   protected readonly countryTotal = computed(() => this.matchedCountries().length);
 

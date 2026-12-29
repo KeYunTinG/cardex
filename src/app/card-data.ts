@@ -60,12 +60,14 @@ export const CARDS: Card[] = [
     name: '聯邦吉鶴卡',
     issuer: '聯邦銀行',
     network: 'JCB',
-    tagline: '日本旅遊祭最高 11%／日系名店最高 5.5%',
-    period: '115/7/1–115/12/31',
+    tagline: '日本通路最高 13%／國內無腦 2%／日系名店最高 6%',
+    period: '116/1/1–116/6/30',
     rewardType: '刷卡金',
     general: [
-      { label: '日幣消費', rate: '2.5%' },
+      { label: '日本／日幣消費', rate: '2.5%' },
+      { label: '日本消費（綁聯邦帳戶自扣，需登錄）', rate: '3.5%' },
       { label: '國內消費', rate: '1%' },
+      { label: '國內消費（綁聯邦帳戶自扣，需登錄）', rate: '2%' },
       { label: '國外消費', rate: '1%' },
     ],
     file: '聯邦吉鶴卡.md',
@@ -118,13 +120,14 @@ export const CARDS: Card[] = [
     name: '玉山 Pi 拍錢包信用卡',
     issuer: '玉山銀行',
     network: '聯名卡',
-    tagline: '月累積滿額最高 3% P幣／全家 5%',
-    period: '2026/3/1–2026/8/31',
+    tagline: '月累積滿額最高 3% P幣／綁 Pi 拍錢包最高 5%',
+    period: '2026/9/1–2027/2/28',
     rewardType: 'P幣',
     general: [
       { label: '基本（已申請帳單 e 化）', rate: '1%' },
       { label: '基本（未申辦帳單 e 化）', rate: '0.3%' },
-      { label: '月累積滿 3 萬（加碼 2%）', rate: '最高 3%' },
+      { label: '月累積 1 萬–29,999（加碼 0.8%，需登錄）', rate: '最高 1.8%' },
+      { label: '月累積滿 3 萬（加碼 2%，需登錄）', rate: '最高 3%' },
     ],
     file: '玉山_Pi拍錢包卡.md',
   },
@@ -134,7 +137,7 @@ export const CARDS: Card[] = [
     issuer: '玉山銀行',
     network: 'Mastercard',
     tagline: '網路消費 3%／指定數位訂閱 10%',
-    period: '2026/3/1–2026/8/31',
+    period: '2026/9/1–2027/2/28',
     rewardType: '現金回饋／玉山 e point',
     general: [
       { label: '基本（帳單 e 化＋自動扣繳）', rate: '1%' },
@@ -194,9 +197,9 @@ const JIHE_JP_RATE = '3%';
 const JIHE_JP_CAP = '活動期間 600 元';
 const JIHE_JP_NOTE = '日幣或日本消費、不含網路交易';
 const JIHE_STORE = '嚴選日系名店';
-const JIHE_STORE_RATE = '最高 5.5%（加碼 4%）';
+const JIHE_STORE_RATE = '最高 6%（加碼 4%）';
 const JIHE_STORE_CAP = '每月 500 元';
-const JIHE_STORE_NOTE = '限實體卡／感應交易，第三方支付不適用';
+const JIHE_STORE_NOTE = '含綁聯邦帳戶自扣 1%（需登錄）；限實體卡／感應交易，第三方支付不適用';
 const JIHE_REST = '人氣餐廳現折';
 const JIHE_REST_RATE = '現折最高 10%';
 const JIHE_REST_NOTE = '週一至週五、出示實體卡並全額支付';
@@ -212,10 +215,6 @@ function laidian(
 ): Offer {
   return { cardId: 'laidian', merchant, aliases, category, rate, cap, note };
 }
-const LD_IP = '指定 IP／票券／影城';
-const LD_IP_RATE = '5%';
-const LD_IP_CAP = '每月 200 點';
-const LD_IP_NOTE = '至 115/9/30';
 const LD_EVEN = '偶數日 LINE Pay 指定通路';
 const LD_EVEN_RATE = '5%';
 const LD_EVEN_CAP = '每月 150 點';
@@ -230,10 +229,6 @@ const CTBC_SCAN = '須以 Pi 拍錢包或 Hami Pay 掃碼交易';
 const RICHART_CAP = '每期加碼消費以永久信用額度 ＋ NT$30 萬為限';
 const RICHART_NOTE = '需切換至本方案；限實體卡或指定 Pay（LINE Pay／全盈+Pay 不適用）';
 const CHILL_NOTE = '上市期 2026/7/8–12/31；可用實體卡、台新 Pay、Apple／Google／Samsung Pay、LINE Pay';
-
-// ---------- 玉山 U Bear 卡 ----------
-const UBEAR_5_CAP = '每歸戶上限 1,200 元';
-const UBEAR_5_NOTE = '限 2026/6/15–8/31 首次申辦；須帳單 e 化＋玉山臺幣帳戶自動扣繳，核卡後 60 天內';
 
 export const OFFERS: Offer[] = [
   // ===== 星展 精選通路 =====
@@ -289,22 +284,22 @@ export const OFFERS: Offer[] = [
   jihe('LAWSON', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['羅森', '超商']),
   jihe('東京迪士尼', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['TOKYO DISNEY RESORT', 'Disney']),
   jihe('大阪環球影城', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['USJ', '環球影城']),
+  jihe('吉伊卡哇樂園', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['吉伊卡哇', 'CHIIKAWA']),
+  jihe('東京華納兄弟哈利波特影城', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['哈利波特', 'Harry Potter', 'Warner Bros']),
   jihe('永旺 AEON', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['AEON', '永旺']),
   jihe('三越', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['MITSUKOSHI']),
   jihe('高島屋', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['TAKASHIMAYA']),
   jihe('BIC CAMERA', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE),
-  jihe('Yodobashi', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['友都八喜']),
-  jihe('唐吉訶德', JIHE_JP, JIHE_JP_RATE, JIHE_JP_CAP, JIHE_JP_NOTE, ['DONQUIJOTE', 'DONKI', '驚安殿堂']),
 
-  // ===== 聯邦吉鶴卡：嚴選日系名店 最高 5.5% =====
+  // ===== 聯邦吉鶴卡：嚴選日系名店 最高 6% =====
+  jihe('LOPIA', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
+  jihe('iColor', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
   jihe('DAISO 大創百貨', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE, ['大創']),
   jihe('Standard Products', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
   jihe('THREEPPY', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
   jihe('日藥本舖', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
   jihe('松本清', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
   jihe("三友藥妝 Tomod's", JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE, ['Tomods']),
-  jihe('札幌藥妝', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
-  jihe('TSUTAYA BOOKSTORE', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE, ['蔦屋']),
   jihe('UNIQLO', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE, ['優衣庫']),
   jihe('GU', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
   jihe('思夢樂', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE, ['Shimamura']),
@@ -322,6 +317,10 @@ export const OFFERS: Offer[] = [
   jihe('JEANASIS', JIHE_STORE, JIHE_STORE_RATE, JIHE_STORE_CAP, JIHE_STORE_NOTE),
 
   // ===== 聯邦吉鶴卡：人氣餐廳現折最高 10% =====
+  jihe('屋馬', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE, ['涮屋馬', '屋馬燒肉']),
+  jihe('IKIGAI 燒肉專門店', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE, ['IKIGAI']),
+  jihe('武藏野森珈琲 Diner', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE, ['武藏野森珈琲']),
+  jihe('東京油組総本店', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE, ['油組', '東京油組總本店']),
   jihe('涮乃葉', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE, ['壽司涮乃葉', '涮之華']),
   jihe('燒肉 Smile', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE),
   jihe('定食 8', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE),
@@ -340,26 +339,10 @@ export const OFFERS: Offer[] = [
   jihe('BELLINI', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE, ['BELLINI CAFFÈ', 'Pasta Pasta']),
   jihe('MOLINO 手工義大利麵', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE),
   jihe('嵐山熟成牛かつ專売', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE),
-  jihe('大河屋 燒肉丼串燒', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE),
   jihe('樂麵屋', JIHE_REST, JIHE_REST_RATE, '—', JIHE_REST_NOTE),
   jihe('金子半之助', JIHE_REST, JIHE_REST_RATE, '—', '限週一至週四、出示實體卡'),
+  jihe('日本橋海鮮丼', JIHE_REST, JIHE_REST_RATE, '—', '限週一至週四、出示實體卡'),
   jihe('新宿內臟燒肉', JIHE_REST, JIHE_REST_RATE, '—', '限週一至週四、出示實體卡'),
-
-  // ===== 聯邦吉鶴卡：日本三大交通卡儲值 1.5% =====
-  jihe('SUICA', '日本三大交通卡儲值', '1.5%', '每月限量 10,000 名', '需當月完成登錄；非一般消費', ['西瓜卡']),
-  jihe('ICOCA', '日本三大交通卡儲值', '1.5%', '每月限量 10,000 名', '需當月完成登錄；非一般消費'),
-  jihe('PASMO', '日本三大交通卡儲值', '1.5%', '每月限量 10,000 名', '需當月完成登錄；非一般消費'),
-
-  // ===== 聯邦賴點卡：指定 IP／票券／影城 5% =====
-  laidian('CHIIKAWA SHOP inTAIPEI', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['吉伊卡哇', '台北常設店']),
-  laidian('CHIIKAWA DAYS', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['吉伊卡哇', '特展商店']),
-  laidian('OPENTIX 兩廳院', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['OPENTIX']),
-  laidian('tixCraft 拓元', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['拓元']),
-  laidian('寬宏售票', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['寬宏']),
-  laidian('年代線上售票', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['年代']),
-  laidian('KKTIX', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE),
-  laidian('威秀影城', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['威秀']),
-  laidian('秀泰影城', LD_IP, LD_IP_RATE, LD_IP_CAP, LD_IP_NOTE, ['秀泰']),
 
   // ===== 聯邦賴點卡：偶數日 LINE Pay 指定通路 5% =====
   laidian('王品集團', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['王品']),
@@ -836,46 +819,26 @@ export const OFFERS: Offer[] = [
     ['國內節假日不限通路', ['假日', '不限通路']],
   ]),
 
-  // ===== 玉山 Pi 拍錢包信用卡 =====
-  ...group('esun-pi', 'Pi 拍錢包加碼', '5% P幣', '每月每卡上限 100 P幣', '須綁定 Pi 拍錢包 App 支付；不列入加碼回饋／滿額贈累積計算', [
-    ['全家便利商店', ['全家', '超商']],
-  ]),
-  ...group('esun-pi', '綁定 Pi 拍錢包單筆滿 399', '最高 5% P幣（含基本 1%）', '每月每卡上限 100 P幣', '須登錄，限量各 10,000 名；單筆滿 399 元', [
+  // ===== 玉山 Pi 拍錢包信用卡（2026/9/1–2027/2/28） =====
+  ...group('esun-pi', '綁定 Pi 拍錢包單筆滿 499', '最高 5% P幣（含基本 1%）', '每月每歸戶上限 300 P幣', '須登錄並申辦玉山臺幣帳戶自動扣款；單筆滿 499 元；至 2027/2/28', [
     ['Pi 拍錢包通路', ['Pi 拍錢包', 'Pi錢包']],
   ]),
-  ...group('esun-pi', '盛夏超給利·活動一', '單筆滿 3,500 元贈 100 P幣', '每人每月 1 次，上限 100 P幣', '限 Pi 拍錢包綁定本卡；依實付金額計算', [
-    ['主婦聯盟消費合作社', ['主婦聯盟']],
-    '拍享券',
-    '棉花田',
-    ['智冠 Mycard', ['MyCard', '智冠']],
-  ]),
-  ...group('esun-pi', '盛夏超給利·活動二', '單筆滿 10,000 元贈 500 P幣', '每人每月 1 次，上限 500 P幣', '限 Pi 拍錢包綁定本卡；依實付金額計算', [
-    '比比昂',
+  ...group('esun-pi', 'Pi 拍錢包指定通路·活動一', '單筆實付滿 6,000 元贈 311 P幣', '每人每月 1 次，每月額滿為止', '限 Pi 拍錢包綁定本卡；至 2026/12/31', [
     '露天市集',
     '東森購物',
+    ['智冠 MyCard', ['MyCard', '智冠']],
+  ]),
+  ...group('esun-pi', 'Pi 拍錢包指定通路·活動二', '單筆實付滿 12,000 元贈 611 P幣', '每人每月 1 次，每月額滿為止', '限 Pi 拍錢包綁定本卡；至 2026/12/31', [
+    '比比昂',
     ['神腦數位', ['神腦']],
+    '全國電子',
   ]),
-  ...group('esun-pi', 'PChome 24h fun 暑價', '單筆滿 10,000 元贈 500 P幣', '每人每月 1 次，上限 500 P幣', '限週一、週三；PChome 儲值與電子票券不適用', [
-    ['PChome 24h 購物', ['PChome']],
-  ]),
-  ...group('esun-pi', '陪您環遊世界·活動一（日韓）', '最高加碼 1.5% 玉山 e point', '上限 3,000 點', '國外實體消費，須正卡人登錄；國外網路交易不列入', [
-    ['日本', ['JPN']],
-    ['韓國', ['KOR']],
-  ]),
-  ...group('esun-pi', '陪您環遊世界·活動二（歐美紐澳加）', '最高加碼 1.5% 玉山 e point', '上限 8,000 點', '國外實體消費，須正卡人登錄；國外網路交易不列入', [
-    ['歐盟', ['歐洲', 'EU']],
-    ['英國', ['GBR']],
-    ['美國', ['USA']],
-    ['澳洲', ['AUS']],
-    ['加拿大', ['CAN']],
-    ['紐西蘭', ['NZL']],
-  ]),
-  ...group('esun-pi', '保費', '1.2% P幣', '無上限', '限國內新臺幣計價首續期保費（不含躉繳）；分期則不享 P幣', [
+  ...group('esun-pi', '保費', '1.2% P幣', '無上限', '限國內新臺幣計價首續期保費（不含躉繳）；分期則不享 P幣；至 2026/12/31', [
     ['保費', ['保險']],
   ]),
 
-  // ===== 玉山 U Bear 信用卡 =====
-  ...group('esun-ubear', '熊好刷·網路消費', '最高 3%（基本 1% ＋ 加碼 2%）', '加碼每期上限 150 元', '須綁定帳單 e 化；超商、保費、指定數位訂閱平台不列入', [
+  // ===== 玉山 U Bear 信用卡（2026/9/1–2027/2/28） =====
+  ...group('esun-ubear', '熊好刷·網路消費', '最高 3%（基本 1% ＋ 加碼 2%）', '加碼每期上限 150 元', '須綁定帳單 e 化；保費、超商、小額支付平台、指定數位訂閱平台不列入', [
     ['行動支付', ['全支付', 'LINE Pay', '街口支付']],
     ['momo', ['momo購物網']],
     ['蝦皮', ['SHOPEE']],
@@ -891,75 +854,17 @@ export const OFFERS: Offer[] = [
     ['Nintendo', ['任天堂']],
     ['PlayStation', ['PS']],
   ]),
-  ...group('esun-ubear', '五大通路·娛樂補給站', '新卡加碼 10%', UBEAR_5_CAP, UBEAR_5_NOTE, [
-    ['Apple 媒體服務', ['Apple Music', 'Apple TV', 'App Store', 'iCloud', 'Apple']],
-    'Google Play',
-    ['YouTube Premium', ['YouTube', 'YT']],
-  ]),
-  ...group('esun-ubear', '五大通路·玩家戰力站', '新卡加碼 10%', UBEAR_5_CAP, UBEAR_5_NOTE, [
-    'Steam',
-    ['Epic Games Store', ['Epic']],
-    ['GASH', ['樂點']],
-    ['MyCard', ['智冠科技']],
-  ]),
-  ...group('esun-ubear', '五大通路·裝備升級站', '新卡加碼 10%', UBEAR_5_CAP, UBEAR_5_NOTE, [
-    'MSI Store',
-    ['蝦皮購物', ['蝦皮', 'SHOPEE']],
-    'momo',
-    'PChome',
-    ['樂天市場購物網', ['樂天市場', '樂天']],
-  ]),
-  ...group('esun-ubear', '五大通路·應援續航站', '新卡加碼 10%', UBEAR_5_CAP, UBEAR_5_NOTE, [
-    ['tixcraft 拓元', ['拓元', 'TIXCRAFT']],
-    'KKTIX',
-    ['Ticket Plus 遠大', ['Ticket Plus', '遠大']],
-    ['OPENTIX 兩廳院', ['OPENTIX', '兩廳院']],
-    ['寬宏售票', ['寬宏']],
-    ['ibon 售票', ['ibon']],
-    'Grab',
-    'Booking.com',
-  ]),
-  ...group('esun-ubear', '五大通路·AI 創作站', '新卡加碼 10%', UBEAR_5_CAP, UBEAR_5_NOTE, [
-    ['ChatGPT', ['OpenAI']],
-    ['Google Gemini', ['Gemini']],
-    'Claude',
-    'Canva',
-    'Gamma',
-    'Speak',
-  ]),
-  ...group('esun-ubear', '享鑽生活（icash Pay）', '加碼 11% OPENPOINT', '上限 1,000 點，每用戶限 1 次', 'icash Pay 首次綁定玉山信用卡，指定通路累計滿 5,000 元', [
+  ...group('esun-ubear', '享鑽生活（icash Pay）', '加碼 11% OPENPOINT', '上限 1,000 點，每用戶限 1 次', 'icash Pay 首次綁定玉山信用卡，指定通路當月累計滿 5,000 元；至 2026/12/31', [
     ['icash Pay 指定通路', ['icash', 'icash Pay']],
   ]),
-  ...group('esun-ubear', '7-ELEVEN 消費登錄', '6% OPENPOINT', '每歸戶每月上限 200 點，每月限量 6,000 名', 'icash Pay 綁本卡於 7-ELEVEN 實體門市消費並登錄', [
+  ...group('esun-ubear', '7-ELEVEN 消費登錄', '6% OPENPOINT', '每歸戶每月上限 200 點', 'icash Pay 綁本卡於 7-ELEVEN 實體門市消費並登錄；至 2026/12/31', [
     ['7-ELEVEN', ['小七', '超商']],
   ]),
-  ...group('esun-ubear', '中油 Pay 加油', '最高 6%', '每月每歸戶上限 100 點玉山 e point', '綁定中油 Pay 於台灣中油直營站累積滿 3,000 元並登錄', [
+  ...group('esun-ubear', '中油 Pay 加油', '加碼 3% 玉山 e point', '每月每歸戶上限 100 點', '綁定中油 Pay 於台灣中油直營站當月累積滿 3,000 元並登錄；至 2026/12/31', [
     ['台灣中油直營站', ['中油', '中油Pay']],
   ]),
-  ...group('esun-ubear', 'OPEN 錢包', '加碼 10% OPENPOINT', '每會員每月上限 60 點', 'OPEN 錢包綁本卡於指定通路單筆滿 300 元，免登錄', [
+  ...group('esun-ubear', 'OPEN 錢包', '加碼 10% OPENPOINT', '每會員每月上限 60 點，總額度 5 萬點', 'OPEN 錢包綁本卡於指定通路單筆滿 300 元，免登錄；至 2026/12/31', [
     ['OPEN 錢包指定通路', ['OPEN 錢包', 'OPENPOINT']],
-  ]),
-  ...group('esun-ubear', '7 月網購活動', '各通路分期／滿額回饋', '詳見各活動', '與網路消費最高 10% 回饋同享；詳細門檻見 MD', [
-    ['蝦皮購物', ['蝦皮', 'SHOPEE']],
-    ['momo 購物網', ['momo']],
-    ['PChome 線上購物', ['PChome']],
-    ['酷澎 Coupang', ['酷澎', 'Coupang']],
-    ['淘寶網', ['淘寶', 'TAOBAO']],
-    ['Yahoo 購物中心', ['Yahoo']],
-    'Google Play',
-    ['樂天市場', ['樂天']],
-  ]),
-  ...group('esun-ubear', '陪您環遊世界·活動一（日韓）', '最高加碼 1.5% 玉山 e point', '上限 3,000 點', '國外實體消費；國外網路交易不列入', [
-    ['日本', ['JPN']],
-    ['韓國', ['KOR']],
-  ]),
-  ...group('esun-ubear', '陪您環遊世界·活動二（歐美紐澳加）', '最高加碼 1.5% 玉山 e point', '上限 8,000 點', '國外實體消費；國外網路交易不列入', [
-    ['歐盟', ['歐洲', 'EU']],
-    ['英國', ['GBR']],
-    ['美國', ['USA']],
-    ['澳洲', ['AUS']],
-    ['加拿大', ['CAN']],
-    ['紐西蘭', ['NZL']],
   ]),
 ];
 
@@ -977,7 +882,7 @@ export interface Country {
   region: string;
 }
 
-/** 歐洲以外地區：基本 1% ＋ 加碼 4% */
+/** 歐洲以外地區（含土耳其、烏克蘭）：基本 1% ＋ 加碼 4% */
 export const DBS_RATE_NON_EU = '5%（國外一般消費 1% ＋ 加碼 4%）';
 /** 歐洲實體不列入一般消費，故 0% 基本 ＋ 加碼 5% */
 export const DBS_RATE_EU = '5%（歐洲實體不計一般消費，加碼 5%）';
@@ -1057,3 +962,15 @@ export const DBS_COUNTRIES: Country[] = [
   { code: 'UKR', name: '烏克蘭', region: '歐洲' },
   { code: 'VAT', name: '梵蒂岡教廷', region: '歐洲' },
 ];
+
+/**
+ * 存戶升級公式（MD 三、第 2(3) 點）把土耳其、烏克蘭與日韓泰新美洲同列 ×4% 組；
+ * 兩國也不在基本回饋第 4.1 點的歐洲排除名單，仍享國外 1%。
+ * region 仍標「歐洲」，讓查「歐洲」時找得到。
+ */
+const DBS_NON_EU_RATE_CODES = new Set(['TUR', 'UKR']);
+
+/** 該國實體消費的回饋組成說明 */
+export function dbsCountryRate(c: Country): string {
+  return c.region === '歐洲' && !DBS_NON_EU_RATE_CODES.has(c.code) ? DBS_RATE_EU : DBS_RATE_NON_EU;
+}

@@ -17,8 +17,7 @@ import {
   Country,
   DBS_COUNTRIES,
   DBS_COUNTRY_NOTE,
-  DBS_RATE_EU,
-  DBS_RATE_NON_EU,
+  dbsCountryRate,
   Offer,
   OFFERS,
 } from '../card-data';
@@ -275,7 +274,7 @@ const COUNTRY_REFS: CountryRef[] = (() => {
     if (region === '歐洲') terms.push('歐洲', ...(NON_EU.has(name) ? [] : ['歐盟']));
     if (name === '日本') {
       terms.push('日韓');
-      generalTerms.push('日幣');
+      generalTerms.push('日幣', '日本');
     }
     if (name === '韓國') terms.push('日韓');
     refs.set(name, { name, code, terms: uniq(terms), generalTerms });
@@ -713,7 +712,7 @@ function answerCountry(names: string[], cards: Card[]): QaResult {
   const label = names.join('、');
   const dbsHits: CountryHit[] = DBS_COUNTRIES.filter((c) =>
     refs.some((r) => r.name === c.name || r.name === c.region || (r.code !== undefined && r.code === c.code)),
-  ).map((c) => ({ ...c, rate: c.region === '歐洲' ? DBS_RATE_EU : DBS_RATE_NON_EU }));
+  ).map((c) => ({ ...c, rate: dbsCountryRate(c) }));
   const scope = cards.length ? cards : CARDS;
   const ids = new Set(scope.map((c) => c.id));
   const generals = generalsByTerms(uniq(refs.flatMap((r) => r.generalTerms)), scope);

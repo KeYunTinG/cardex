@@ -33,7 +33,7 @@ describe('qa-engine', () => {
     });
     it('別名與帳單名稱：APPLE.COM、驚安殿堂、711', () => {
       expect(block(ask('APPLE.COM'), 'offers').groups.some((g) => g.card.id === 'dbs')).toBeTrue();
-      expect(block(ask('驚安殿堂有回饋嗎'), 'offers').groups.length).toBeGreaterThanOrEqual(3);
+      expect(block(ask('驚安殿堂有回饋嗎'), 'offers').groups.length).toBeGreaterThanOrEqual(2);
       expect(block(ask('711 刷哪張'), 'offers').groups.some((g) => g.card.id === 'ctbc')).toBeTrue();
     });
     it('Uber Eats 不會混入 Uber（通勤）', () => {
@@ -123,11 +123,19 @@ describe('qa-engine', () => {
       expect(block(ask('去東京玩'), 'countries').items[0].code).toBe('JPN');
       expect(block(ask('歐洲有哪些加碼國家'), 'countries').items.length).toBe(41);
     });
+    it('土耳其、烏克蘭屬公式 4% 組：國外 1% ＋ 加碼 4%', () => {
+      for (const q of ['去土耳其刷哪張', '烏克蘭']) {
+        const items = block(ask(q), 'countries').items;
+        expect(items.length).toBe(1);
+        expect(items[0].rate).toContain('加碼 4%');
+      }
+      expect(block(ask('法國'), 'countries').items[0].rate).toContain('加碼 5%');
+    });
     it('不在星展清單的國家仍給其他卡的回饋', () => {
       const r = ask('去澳洲刷哪張');
       expect(hasBlock(r, 'countries')).toBeFalse();
       expect(allText(r)).toContain('不在星展');
-      expect(block(r, 'categories').items.some((x) => x.merchants.includes('澳洲'))).toBeTrue();
+      expect(block(r, 'generals').items.length).toBeGreaterThan(0);
     });
   });
 
