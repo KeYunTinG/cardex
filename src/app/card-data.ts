@@ -77,8 +77,8 @@ export const CARDS: Card[] = [
     name: '聯邦賴點卡',
     issuer: '聯邦銀行',
     network: 'VISA',
-    tagline: '國內 LINE Pay 最高 11%／國外 3% 無上限',
-    period: '115/7/1–115/12/31',
+    tagline: '國內 LINE Pay 最高 13%／國外 3% 無上限',
+    period: '116/1/1–116/6/30',
     rewardType: 'LINE POINTS',
     general: [
       { label: '國內一般消費', rate: '1%' },
@@ -217,8 +217,8 @@ function laidian(
 }
 const LD_EVEN = '偶數日 LINE Pay 指定通路';
 const LD_EVEN_RATE = '5%';
-const LD_EVEN_CAP = '每月 150 點';
-const LD_EVEN_NOTE = 'LINE Pay 綁定、偶數日單筆滿 100 元';
+const LD_EVEN_CAP = '每 LINE Pay 帳號每月 100 點';
+const LD_EVEN_NOTE = 'LINE Pay 綁定、偶數日單筆滿 100 元；請款名稱須有「連加＊」「連支＊」，部分通路線上／百貨店中店不適用';
 
 // ---------- 中國信託 ALL ME 卡 ----------
 /** 通路加碼 1、2 合併，每戶每月共用同一上限 */
@@ -352,19 +352,11 @@ export const OFFERS: Offer[] = [
   laidian('築間', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('春水堂', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('壽司郎', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
-  laidian('爭鮮', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
-  laidian('八方雲集', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('麥當勞', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ["McDonald's"]),
   laidian('肯德基', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['KFC']),
   laidian('摩斯漢堡', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['MOS']),
   laidian('漢堡王', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['Burger King']),
   laidian('星巴克', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['Starbucks']),
-  laidian('路易莎', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['Louisa']),
-  laidian('cama', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
-  laidian('50 嵐', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['50嵐']),
-  laidian('得正', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
-  laidian('麻古茶坊', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['麻古']),
-  laidian('可不可熟成紅茶', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['可不可']),
   laidian('屈臣氏', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['Watsons']),
   laidian('寶雅', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['POYA']),
   laidian('唐吉訶德', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['DONKI', '驚安殿堂']),
@@ -375,18 +367,21 @@ export const OFFERS: Offer[] = [
   laidian('躍獅', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('IKEA', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['宜家']),
   laidian('Hola', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['和樂']),
+  laidian('特力屋', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['B&Q']),
   laidian('小北百貨', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('汪喵星球', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('東森寵物', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('咕咕 G', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('魚中魚', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('寵物公園', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
-  laidian('迪卡儂', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['Decathlon']),
   laidian('鞋全家福', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE),
   laidian('摩曼頓', LD_EVEN, LD_EVEN_RATE, LD_EVEN_CAP, LD_EVEN_NOTE, ['MOMENTUM']),
 
   // ===== 聯邦賴點卡：萊爾富天天現折 5% =====
-  laidian('萊爾富', '萊爾富超商', '天天現折 5%', '不限金額', '實體卡／行動支付；非一般消費', ['Hi-Life']),
+  laidian('萊爾富', '萊爾富超商', '天天現折 5%', '不限金額', '實體卡／Apple Pay／Samsung Pay／Google Pay／HiPay；非一般消費', ['Hi-Life']),
+
+  // ===== 聯邦賴點卡：首繳保費最高 2.2% =====
+  laidian('保費', '首繳保費', '最高 2.2%', '滿額門檻詳見官網', '115/1/1–12/31 未曾以聯邦信用卡繳保費者；一次付清並登錄', ['保險']),
 
   // ===== 中國信託 ALL ME 卡：通路加碼 1（Pi 拍錢包／Hami Pay 掃碼 3%）=====
   // 四大超商為本行不回饋項目，故以「加碼 3%」補足（基本 0% ＋ 加碼 3%）
